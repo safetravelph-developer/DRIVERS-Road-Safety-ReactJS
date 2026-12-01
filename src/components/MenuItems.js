@@ -1,7 +1,6 @@
 import Dropdown from "./Dropdown";
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from 'react-router-dom';
-// import {useRef } from 'react';
 
 const MenuItems = ({ items, depthLevel }) => {
   const [dropdown, setDropdown] = useState(false);
@@ -9,58 +8,66 @@ const MenuItems = ({ items, depthLevel }) => {
 
   const navigate = useNavigate();
 
-  // const [selected, setSelected] = useState("Map");
-
   const handleChange = event => {
-    // 👇️ access input value
     console.log(event.target.name);
 
-    if(event.target.name === "Map"){
-
+    if (event.target.name === "Map") {
       sessionStorage.setItem("selected_menu", "Map");
       sessionStorage.setItem("selected_menu1", "Map");
 
-      
       navigate('/driver');
       window.location.reload();
-     
-    } 
+    }
 
-    if(event.target.name === "List"){
-
+    if (event.target.name === "List") {
       sessionStorage.setItem("selected_menu", "List");
       sessionStorage.setItem("selected_menu1", "List");
 
       navigate('/list');
-    } 
+    }
 
-    if(event.target.name === "Reports"){
+    if (event.target.name === "Reports & Charts") {
       sessionStorage.setItem("selected_menu", "Reports");
       sessionStorage.setItem("selected_menu1", "Reports");
       navigate('/reports');
-    } 
+    }
 
-    if(event.target.name === "Charts"){
+    if (event.target.name === "Charts") {
       sessionStorage.setItem("selected_menu", "Charts");
       sessionStorage.setItem("selected_menu1", "Charts");
       navigate('/charts');
-    } 
+    }
 
-    if(event.target.name === "Exit"){
+    if (event.target.name === "Exit") {
       navigate('/exit');
-    } 
+    }
 
-
-    if(event.target.name === "City/Provinces" || event.target.name === "Barangay" || event.target.name === "Cities" || event.target.name === "Regions" ){
-
+    if (
+      event.target.name === "Barangay" ||
+      event.target.name === "Cities" ||
+      event.target.name === "Regions"
+    ) {
       sessionStorage.setItem("selected_menu2", event.target.name);
     }
 
-    if(event.target.name === "All" || event.target.name === "Manila" || event.target.name === "Navotas" || event.target.name === "Caloocan" || event.target.name === "Malabon" || event.target.name === "Valenzuela" || event.target.name === "Quezon City" || event.target.name === "Zamboanga City" || event.target.name === "Angeles City" || event.target.name === "Cagayan De Oro City"){
-
+    if (
+      event.target.name === "All" ||
+      event.target.name === "Manila" ||
+      event.target.name === "Muntinlupa" ||
+      event.target.name === "Navotas" ||
+      event.target.name === "Caloocan" ||
+      event.target.name === "Malabon" ||
+      event.target.name === "Valenzuela" ||
+      event.target.name === "Quezon City" ||
+      event.target.name === "Zamboanga City" ||
+      event.target.name === "Angeles City" ||
+      event.target.name === "Cagayan De Oro City"
+    ) {
       sessionStorage.setItem("selected_menu3", event.target.name);
+      window.dispatchEvent(new Event("cityFilterChanged"));
+      setDropdown(false);
     }
-  }
+  };
 
   useEffect(() => {
     const handler = (event) => {
@@ -71,7 +78,6 @@ const MenuItems = ({ items, depthLevel }) => {
     document.addEventListener("mousedown", handler);
     document.addEventListener("touchstart", handler);
     return () => {
-      // Cleanup the event listener
       document.removeEventListener("mousedown", handler);
       document.removeEventListener("touchstart", handler);
     };
@@ -93,8 +99,16 @@ const MenuItems = ({ items, depthLevel }) => {
     dropdown && setDropdown(false);
   };
 
+  // Hide the City/Provinces dropdown item
+  if (
+    !items.url &&
+    items.submenu &&
+    (items.title === "City/Provinces" || items.title === "City/Provinces ")
+  ) {
+    return null;
+  }
+
   var selected_menu = sessionStorage.getItem("selected_menu1");
-  var selected_menu2 = sessionStorage.getItem("selected_menu2");
   var selected_menu3 = sessionStorage.getItem("selected_menu3");
 
   return (
@@ -103,14 +117,16 @@ const MenuItems = ({ items, depthLevel }) => {
       ref={ref}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      onClick={closeDropdown}>
+      onClick={closeDropdown}
+    >
       {items.url && items.submenu ? (
         <>
-        <button
+          <button
             type="button"
             aria-haspopup="menu"
             aria-expanded={dropdown ? "true" : "false"}
-            onClick={() => toggleDropdown()}> 
+            onClick={() => toggleDropdown()}
+          >
             {selected_menu}
             {depthLevel > 0 ? <span>&raquo;</span> : <span className="arrow" />}
           </button>
@@ -120,28 +136,14 @@ const MenuItems = ({ items, depthLevel }) => {
             dropdown={dropdown}
           />
         </>
-         ) : !items.url && items.submenu ? (
+      ) : !items.url && items.submenu1 ? (
         <>
           <button
             type="button"
             aria-haspopup="menu"
-            aria-expanded={dropdown ? "true" : "false"}>
-            {selected_menu2}
-            {depthLevel > 0 ? <span>&raquo;</span> : <span className="arrow" />}
-          </button>
-          <Dropdown
-            depthLevel={depthLevel}
-            submenus={items.submenu}
-            dropdown={dropdown}
-          />
-        </>
-      ): !items.url && items.submenu1 ? (
-        <>
-          <button
-            type="button"
-            aria-haspopup="menu"
-            aria-expanded={dropdown ? "true" : "false"}>
-             {selected_menu3}
+            aria-expanded={dropdown ? "true" : "false"}
+          >
+            {selected_menu3}
             {depthLevel > 0 ? <span>&raquo;</span> : <span className="arrow" />}
           </button>
           <Dropdown
@@ -150,9 +152,10 @@ const MenuItems = ({ items, depthLevel }) => {
             dropdown={dropdown}
           />
         </>
-      ): (
-          
-          <button name={items.title} onClick={handleChange}>{items.title}</button>
+      ) : (
+        <button name={items.title} onClick={handleChange}>
+          {items.title}
+        </button>
       )}
     </li>
   );

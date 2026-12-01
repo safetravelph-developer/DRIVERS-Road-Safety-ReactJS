@@ -469,7 +469,7 @@ function FilterDialog(props) {
             <label><input type="checkbox" checked={checkbox_collision9} onChange={() => setCheckbox_collision9(!checkbox_collision9)}/>&nbsp; Hit parked vehicle</label><br></br>
             <label><input type="checkbox" checked={checkbox_collision10} onChange={() => setCheckbox_collision10(!checkbox_collision10)}/>&nbsp; Hit pedestrian</label><br></br>
             <label><input type="checkbox" checked={checkbox_collision11} onChange={() => setCheckbox_collision11(!checkbox_collision11)}/>&nbsp; Hit animal</label><br></br>
-            <label><input type="checkbox" checked={checkbox_collision12} onChange={() => setCheckbox_collision12(!checkbox_collision12)}/>&nbsp; Other (see description)</label><br></br>
+            <label><input type="checkbox" checked={checkbox_collision12} onChange={() => setCheckbox_collision12(!checkbox_collision12)}/>&nbsp; Other</label><br></br>
 
             <br></br>
             Incident Details: Reporting Agency

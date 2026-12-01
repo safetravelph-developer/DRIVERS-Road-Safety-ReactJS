@@ -1,22 +1,31 @@
-import {GoogleOAuthProvider} from '@react-oauth/google';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
 import reportWebVitals from './reportWebVitals';
 
-// console.log(process.env)
+if (!sessionStorage.getItem('login_user')) {
+  sessionStorage.setItem('login_user', 'false');
+}
+if (!sessionStorage.getItem('selected_menu')) {
+  sessionStorage.setItem('selected_menu', 'Map');
+  sessionStorage.setItem('selected_menu1', 'Map');
+}
+if (!sessionStorage.getItem('selected_menu2')) {
+  sessionStorage.setItem('selected_menu2', 'City/Provinces');
+}
+if (!sessionStorage.getItem('selected_menu3')) {
+  sessionStorage.setItem('selected_menu3', 'All');
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-  <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}>
-    <App />
+    <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID}>
+      <App />
     </GoogleOAuthProvider>
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
