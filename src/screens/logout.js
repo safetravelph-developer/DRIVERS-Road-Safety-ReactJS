@@ -6,6 +6,7 @@ const Logout = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    sessionStorage.removeItem('welcome_shown');
     sessionStorage.removeItem('login_user');
     sessionStorage.setItem("selected_menu", "Map");
     navigate('/');  

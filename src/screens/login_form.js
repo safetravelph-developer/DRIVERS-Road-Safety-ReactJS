@@ -60,12 +60,13 @@ function LoginForm() {
       alert('Login Successful!!');
 
       // Store session data
+      sessionStorage.removeItem('welcome_shown');
       sessionStorage.setItem("login_user", "false");
       sessionStorage.setItem("selected_menu1", "Map");
       sessionStorage.setItem("selected_menu2", "City/Provinces");
       sessionStorage.setItem("selected_menu3", "All");
-      sessionStorage.setItem("start-date-filter", "2015-01-01 00:00:00");
-      sessionStorage.setItem("end-date-filter", "2025-01-01 23:59:59");
+      sessionStorage.removeItem('start-date-filter');
+      sessionStorage.removeItem('end-date-filter');
       sessionStorage.setItem('childFilter', "false");
 
       navigate('driver');
@@ -118,8 +119,8 @@ function LoginForm() {
             sessionStorage.setItem("selected_menu1", "Map");
             sessionStorage.setItem("selected_menu2", "City/Provinces");
             sessionStorage.setItem("selected_menu3", "All");
-            sessionStorage.setItem("start-date-filter", "2015-01-01 00:00:00");
-            sessionStorage.setItem("end-date-filter", "2025-01-01 23:59:59");
+            sessionStorage.removeItem('start-date-filter');
+            sessionStorage.removeItem('end-date-filter');
             sessionStorage.setItem('childFilter', "false");
             
             navigate('driver');
@@ -136,17 +137,17 @@ function LoginForm() {
 
 export default LoginForm;
 
-/*
-  NOTE:
-  - The username and password values are stored in the .env file.
-  - Users can edit the .env file to change the login credentials.
-  - Environment variables:
-    - REACT_APP_ACCOUNT_1_USERNAME, REACT_APP_ACCOUNT_1_PASSWORD
-    - REACT_APP_ACCOUNT_2_USERNAME, REACT_APP_ACCOUNT_2_PASSWORD
-    - REACT_APP_ACCOUNT_3_USERNAME, REACT_APP_ACCOUNT_3_PASSWORD
-    - REACT_APP_ACCOUNT_4_USERNAME, REACT_APP_ACCOUNT_4_PASSWORD
-    - REACT_APP_ACCOUNT_5_USERNAME, REACT_APP_ACCOUNT_5_PASSWORD
-  - Google OAuth login uses the client ID stored in:
-    - REACT_APP_GOOGLE_CLIENT_ID
-  - To update credentials, modify the .env file accordingly.
-*/
+// /*
+//   NOTE:
+//   - The username and password values are stored in the .env file.
+//   - Users can edit the .env file to change the login credentials.
+//   - Environment variables:
+//     - REACT_APP_ACCOUNT_1_USERNAME, REACT_APP_ACCOUNT_1_PASSWORD
+//     - REACT_APP_ACCOUNT_2_USERNAME, REACT_APP_ACCOUNT_2_PASSWORD
+//     - REACT_APP_ACCOUNT_3_USERNAME, REACT_APP_ACCOUNT_3_PASSWORD
+//     - REACT_APP_ACCOUNT_4_USERNAME, REACT_APP_ACCOUNT_4_PASSWORD
+//     - REACT_APP_ACCOUNT_5_USERNAME, REACT_APP_ACCOUNT_5_PASSWORD
+//   - Google OAuth login uses the client ID stored in:
+//     - REACT_APP_GOOGLE_CLIENT_ID
+//   - To update credentials, modify the .env file accordingly.
+// */

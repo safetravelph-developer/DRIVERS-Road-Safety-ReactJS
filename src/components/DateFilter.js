@@ -19,27 +19,26 @@ function FilterDialog(props) {
 
  
 
-      
-    React.useEffect(() => {
- 
-        // Retrieve selected date from sessionStorage on component mount
-        const storedDate = sessionStorage.getItem('start-date-filter');
-        if (storedDate) {
-            setSelectedDate(new Date(storedDate));
-        } 
+React.useEffect(() => {
+  const isCleared = sessionStorage.getItem('date-filter-cleared') === 'true';
 
-        const storedDate_2 = sessionStorage.getItem('end-date-filter');
-        if (storedDate_2) {
-          setSelectedDate_2(new Date(storedDate_2));
-        } 
+  if (!isCleared) {
+    const storedDate = sessionStorage.getItem('start-date-filter');
+    if (storedDate && storedDate !== 'null' && storedDate !== 'undefined') {
+      setSelectedDate(new Date(storedDate));
+    }
 
-        const storedValue = sessionStorage.getItem('childFilter');
-        if (storedValue) {
-          setIsChecked(JSON.parse(storedValue));
-        }
+    const storedDate_2 = sessionStorage.getItem('end-date-filter');
+    if (storedDate_2 && storedDate_2 !== 'null' && storedDate_2 !== 'undefined') {
+      setSelectedDate_2(new Date(storedDate_2));
+    }
+  }
 
-      }, []);
-
+  const storedValue = sessionStorage.getItem('childFilter');
+  if (storedValue) {
+    setIsChecked(JSON.parse(storedValue));
+  }
+}, []);
         
 
 

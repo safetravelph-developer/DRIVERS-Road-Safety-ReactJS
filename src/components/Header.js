@@ -28,11 +28,11 @@ const Header = () => {
   const navigate = useNavigate();
 
   const todriver = (e) => {
-
-    navigate('/driver');
-    window.location.reload();
     sessionStorage.setItem("selected_menu", "Map");
     sessionStorage.setItem("selected_menu1", "Map");
+    navigate('/driver');
+    
+    window.location.reload();
   }
   return (
     <header>
